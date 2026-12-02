@@ -1,0 +1,26 @@
+name: Keep Supabase Awake
+
+on:
+  schedule:
+    # Her 3 günde bir sabah 08:00 UTC'de çalışır (7 günlük uyku süresini sıfırlar)
+    - cron: '0 8 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Supabase Database
+        env:
+          SUPABASE_URL: 'https://bsddhbdtexrqphaxxtfo.supabase.co'
+          SUPABASE_ANON: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzZGRoYmR0ZXhycXBoYXh4dGZvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxMjUwMDUsImV4cCI6MjA5NTcwMTAwNX0.v_V72MrdaZHEurlaGHuA_QhROMJvlARWbWzALMTstd4'
+        run: |
+          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/properties?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON}")
+          echo "Supabase yanit kodu: ${HTTP_STATUS}"
+          if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+            echo "Supabase sorgusu basarisiz oldu!"
+            exit 1
+          fi

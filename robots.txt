@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin-login.html
+Disallow: /admin-panel.html
+Disallow: /supabase-setup.sql
+
+Sitemap: https://bgarsaofisim.com/sitemap.xml
