@@ -10,7 +10,19 @@ const BG_CONFIG = {
     EMAIL:           'bgarsaofisim@gmail.com',
     SITE_URL:        'https://bgarsaofisim.com',
     // Google Analytics 4 kullanmak isterseniz 'G-XXXXXXXXXX' kimliğinizi buraya yazın:
-    GA4_MEASUREMENT_ID: ''
+    GA4_MEASUREMENT_ID: '',
+
+    // ─── Sosyal Medya Hesapları ───────────────────────────────────────────
+    // Linki dolu olan hesaplar "Bizi Takip Edin" bölümünde otomatik görünür,
+    // boş bırakılanlar gizlenir. handle: kartın altında yazacak kısa ad.
+    SOCIAL_LINKS: {
+        instagram:  { url: 'https://www.instagram.com/bgarsaofisim/', handle: '@bgarsaofisim' },
+        facebook:   { url: '', handle: 'BG Arsa Ofisim' },
+        youtube:    { url: '', handle: 'Arazi Videoları' },
+        tiktok:     { url: '', handle: '@bgarsaofisim' },
+        sahibinden: { url: '', handle: 'İlan Mağazamız' },
+        linktree:   { url: 'https://linktr.ee/bgarsaofisim', handle: 'Tüm Bağlantılarımız' }
+    }
 };
 
 const AUTH_STORAGE_KEY = 'bg_sb_auth_session';

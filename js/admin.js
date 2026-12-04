@@ -654,7 +654,6 @@ function renderDashboard() {
     const published = cachedProperties.filter(p => p.is_published !== false).length;
     const featured  = cachedProperties.filter(p => p.is_featured).length;
     const sold      = cachedProperties.filter(p => p.is_sold).length;
-    const unreadMsg = cachedMessages.filter(m => !m.is_read).length;
 
     document.getElementById('dashboardStats').innerHTML = `
         <div class="stat-card">
@@ -672,10 +671,6 @@ function renderDashboard() {
         <div class="stat-card">
             <div class="stat-number">${sold}</div>
             <div class="stat-label">Satıldı / Kiralandı</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">${unreadMsg}</div>
-            <div class="stat-label">Okunmamış Mesaj</div>
         </div>
     `;
 
@@ -715,110 +710,6 @@ function renderDashboard() {
             </tbody>
         </table>
     `;
-}
-
-// ─── İletişim Mesajları Yönetimi ─────────────────────────────────────────────
-async function loadMessages() {
-    const container = document.getElementById('messagesContainer');
-    try {
-        const res = await fetch(
-            `${BG_CONFIG.SUPABASE_URL}/rest/v1/contact_messages?select=*&order=created_at.desc`,
-            { headers: getAuthHeaders() }
-        );
-        if (!res.ok) {
-            container.innerHTML = '<p style="color:#6B7280;padding:16px;">Mesajlar tablosu henüz oluşturulmamış. Lütfen <code>supabase-setup.sql</code> dosyasını Supabase SQL Editor\'de çalıştırın.</p>';
-            return;
-        }
-        cachedMessages = await res.json();
-        updateUnreadBadge();
-        renderMessages();
-        renderDashboard();
-    } catch (_) {
-        container.innerHTML = '<p style="color:#6B7280;padding:16px;">Mesajlar yüklenemedi.</p>';
-    }
-}
-
-function updateUnreadBadge() {
-    const unread = cachedMessages.filter(m => !m.is_read).length;
-    const badge  = document.getElementById('unreadBadge');
-    if (unread > 0) {
-        badge.textContent   = unread;
-        badge.style.display = 'inline-block';
-    } else {
-        badge.style.display = 'none';
-    }
-}
-
-function renderMessages() {
-    const container = document.getElementById('messagesContainer');
-    if (cachedMessages.length === 0) {
-        container.innerHTML = '<p style="color:#6B7280;padding:20px;">Henüz iletişim formundan gelen mesaj yok.</p>';
-        return;
-    }
-
-    container.innerHTML = cachedMessages.map(m => {
-        const dateStr   = m.created_at ? new Date(m.created_at).toLocaleString('tr-TR') : '';
-        const cleanPhone = String(m.phone || '').replace(/\D/g, '');
-        const waPhone    = cleanPhone.startsWith('0') ? '90' + cleanPhone.slice(1) : (cleanPhone.startsWith('90') ? cleanPhone : '90' + cleanPhone);
-        const waReplyUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Merhaba ${m.full_name || ''}, BG Arsa Ofisim'e gönderdiğiniz mesajınız için dönüş yapıyoruz.`)}`;
-
-        return `
-            <div class="message-card ${!m.is_read ? 'unread' : ''}">
-                <div class="message-header">
-                    <div>
-                        <span class="message-sender">${escapeHtml(m.full_name)}</span>
-                        ${m.subject ? `<span class="message-meta"> — ${escapeHtml(m.subject)}</span>` : ''}
-                    </div>
-                    <span class="message-meta">${escapeHtml(dateStr)}</span>
-                </div>
-                <div class="message-meta">
-                    📞 <a href="tel:${escapeHtml(m.phone)}">${escapeHtml(m.phone)}</a>
-                    ${m.email ? ` • ✉️ <a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a>` : ''}
-                </div>
-                <div class="message-body">${escapeHtml(m.message)}</div>
-                <div class="message-actions">
-                    <a href="${escapeHtml(waReplyUrl)}" target="_blank" rel="noopener" class="msg-btn msg-btn-wa">💬 WhatsApp ile Yanıtla</a>
-                    <button type="button" class="msg-btn" onclick="toggleMessageRead(${Number(m.id)}, ${!m.is_read})">
-                        ${m.is_read ? '📩 Okunmadı İşaretle' : '✅ Okundu İşaretle'}
-                    </button>
-                    <button type="button" class="msg-btn msg-btn-del" onclick="deleteMessage(${Number(m.id)})">🗑️ Sil</button>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-async function toggleMessageRead(id, isRead) {
-    try {
-        await fetch(`${BG_CONFIG.SUPABASE_URL}/rest/v1/contact_messages?id=eq.${encodeURIComponent(id)}`, {
-            method: 'PATCH',
-            headers: getAuthHeaders(),
-            body: JSON.stringify({ is_read: isRead })
-        });
-        const msg = cachedMessages.find(m => m.id === id);
-        if (msg) msg.is_read = isRead;
-        updateUnreadBadge();
-        renderMessages();
-        renderDashboard();
-    } catch (err) {
-        alert('İşlem başarısız: ' + err.message);
-    }
-}
-
-async function deleteMessage(id) {
-    if (!confirm('Bu mesajı silmek istediğinize emin misiniz?')) return;
-    try {
-        await fetch(`${BG_CONFIG.SUPABASE_URL}/rest/v1/contact_messages?id=eq.${encodeURIComponent(id)}`, {
-            method: 'DELETE',
-            headers: getAuthHeaders()
-        });
-        cachedMessages = cachedMessages.filter(m => m.id !== id);
-        updateUnreadBadge();
-        renderMessages();
-        renderDashboard();
-    } catch (err) {
-        alert('Mesaj silinemedi: ' + err.message);
-    }
 }
 
 // ─── Sekme Geçişi ve Güvenli Çıkış ──────────────────────────────────────────
@@ -886,6 +777,5 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     showSection('dashboard');
     await loadProperties();
-    await loadMessages();
     renderDashboard();
 });

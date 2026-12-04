@@ -270,6 +270,7 @@ async function loadProperties() {
     }
 
     populateLocationFilter(cachedProperties);
+    updateHeroListingCount();
     const sorted = sortProperties(cachedProperties, 'varsayilan');
     renderListings(sorted);
 
@@ -686,81 +687,63 @@ function acceptCookies(allowAnalytics) {
     if (allowAnalytics) loadAnalyticsIfConfigured();
 }
 
-// ─── İletişim Formu Gönderimi (Supabase + WhatsApp Yedekli) ──────────────────
-async function handleContactFormSubmit(event) {
-    event.preventDefault();
-    const feedback = document.getElementById('contactFormFeedback');
-    const btn      = document.getElementById('contactSubmitBtn');
+// ─── Sosyal Medya Kartlarını Yapılandırmaya Göre Göster ──────────────────────
+function initSocialLinks() {
+    const links = BG_CONFIG.SOCIAL_LINKS || {};
+    document.querySelectorAll('#socialGrid [data-social]').forEach(card => {
+        const key = card.dataset.social;
+        const cfg = links[key];
+        if (!cfg) return; // whatsapp / google sabit linklidir
 
-    const fullName = document.getElementById('c-name').value.trim();
-    const phone    = document.getElementById('c-phone').value.trim();
-    const email    = document.getElementById('c-email').value.trim();
-    const subject  = document.getElementById('c-subject').value;
-    const message  = document.getElementById('c-message').value.trim();
-    const kvkkOk   = document.getElementById('c-kvkk').checked;
+        const safe = sanitizeUrl(cfg.url);
+        if (!safe) {
+            card.hidden = true;
+            return;
+        }
+        card.href = safe;
+        const handleEl = card.querySelector('[data-social-handle]');
+        if (handleEl && cfg.handle) handleEl.textContent = cfg.handle;
+        card.hidden = false;
+    });
+}
 
-    feedback.style.display = 'none';
+// ─── Hero: Şu An Açık mı? (Her gün 09:00 – 19:00, Türkiye saati) ─────────────
+function updateOpenStatus() {
+    const box = document.getElementById('heroOpenStatus');
+    if (!box) return;
 
-    if (fullName.length < 2) {
-        feedback.className = 'contact-feedback error';
-        feedback.textContent = 'Lütfen adınızı ve soyadınızı girin.';
-        feedback.style.display = 'block';
-        return;
-    }
-    if (phone.replace(/\D/g, '').length < 10) {
-        feedback.className = 'contact-feedback error';
-        feedback.textContent = 'Lütfen geçerli bir telefon numarası girin.';
-        feedback.style.display = 'block';
-        return;
-    }
-    if (message.length < 5) {
-        feedback.className = 'contact-feedback error';
-        feedback.textContent = 'Lütfen mesajınızı kısaca yazın.';
-        feedback.style.display = 'block';
-        return;
-    }
-    if (!kvkkOk) {
-        feedback.className = 'contact-feedback error';
-        feedback.textContent = 'Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretleyin.';
-        feedback.style.display = 'block';
-        return;
-    }
-
-    btn.disabled    = true;
-    btn.textContent = 'Gönderiliyor...';
-
+    let hour = new Date().getHours();
     try {
-        const res = await fetch(`${BG_CONFIG.SUPABASE_URL}/rest/v1/contact_messages`, {
-            method: 'POST',
-            headers: {
-                ...sbAnonHeaders,
-                'Prefer': 'return=minimal'
-            },
-            body: JSON.stringify({
-                full_name: fullName,
-                phone,
-                email: email || null,
-                subject,
-                message
-            })
+        hour = Number(new Intl.DateTimeFormat('tr-TR', {
+            hour: 'numeric', hour12: false, timeZone: 'Europe/Istanbul'
+        }).format(new Date()));
+    } catch (_) { /* yerel saat kullanılır */ }
+
+    const isOpen = hour >= 9 && hour < 19;
+    box.classList.toggle('is-open', isOpen);
+    box.classList.toggle('is-closed', !isOpen);
+    box.querySelector('.status-text').textContent = isOpen
+        ? 'Şu an açığız · 19:00\'a kadar'
+        : 'Şu an kapalıyız · WhatsApp\'tan yazabilirsiniz';
+}
+
+// ─── Hero: Hızlı Kategori Çipleri ────────────────────────────────────────────
+function initHeroChips() {
+    document.querySelectorAll('.hero-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const cat    = chip.dataset.category;
+            const select = document.getElementById('emlak-tipi');
+            if (select) select.value = cat;
+            searchProperties(true);
         });
+    });
+}
 
-        if (!res.ok) throw new Error('Tablo hazır değil');
-
-        feedback.className = 'contact-feedback success';
-        feedback.textContent = '✅ Mesajınız başarıyla iletildi! En kısa sürede size dönüş yapacağız.';
-        feedback.style.display = 'block';
-        event.target.reset();
-    } catch (_) {
-        // Tablo henüz oluşturulmamışsa müşteriyi kaybetmemek için doğrudan WhatsApp'a yönlendirme seçeneği sun
-        const waFallback = `https://wa.me/${BG_CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Merhaba, ben ${fullName} (${phone}).\nKonu: ${subject}\nMesajım: ${message}`)}`;
-        feedback.className = 'contact-feedback success';
-        feedback.innerHTML = `Mesajınızı anında iletmek için WhatsApp hattımız hazır: <a href="${escapeHtml(waFallback)}" target="_blank" rel="noopener" style="color:#4ADE80;font-weight:700;text-decoration:underline;">WhatsApp ile Gönder →</a>`;
-        feedback.style.display = 'block';
-    } finally {
-        btn.disabled    = false;
-        btn.textContent = 'Mesajı Gönder';
-    }
+function updateHeroListingCount() {
+    const el = document.getElementById('heroListingCount');
+    if (!el) return;
+    const active = cachedProperties.filter(p => !p.is_sold).length;
+    el.textContent = active > 0 ? String(active) : '—';
 }
 
 // ─── Başlatma ve Event Listener'lar ──────────────────────────────────────────
@@ -832,5 +815,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('hashchange', checkHashForProperty);
-    document.getElementById('contactForm')?.addEventListener('submit', handleContactFormSubmit);
+
+    initSocialLinks();
+    initHeroChips();
+    updateOpenStatus();
+    setInterval(updateOpenStatus, 60 * 1000);
 });
