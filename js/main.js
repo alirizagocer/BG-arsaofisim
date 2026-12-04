@@ -270,7 +270,6 @@ async function loadProperties() {
     }
 
     populateLocationFilter(cachedProperties);
-    updateHeroListingCount();
     const sorted = sortProperties(cachedProperties, 'varsayilan');
     renderListings(sorted);
 
@@ -693,7 +692,7 @@ function initSocialLinks() {
     document.querySelectorAll('#socialGrid [data-social]').forEach(card => {
         const key = card.dataset.social;
         const cfg = links[key];
-        if (!cfg) return; // whatsapp / google sabit linklidir
+        if (!cfg) return; // whatsapp / google / directions sabit linklidir
 
         const safe = sanitizeUrl(cfg.url);
         if (!safe) {
@@ -705,45 +704,6 @@ function initSocialLinks() {
         if (handleEl && cfg.handle) handleEl.textContent = cfg.handle;
         card.hidden = false;
     });
-}
-
-// ─── Hero: Şu An Açık mı? (Her gün 09:00 – 19:00, Türkiye saati) ─────────────
-function updateOpenStatus() {
-    const box = document.getElementById('heroOpenStatus');
-    if (!box) return;
-
-    let hour = new Date().getHours();
-    try {
-        hour = Number(new Intl.DateTimeFormat('tr-TR', {
-            hour: 'numeric', hour12: false, timeZone: 'Europe/Istanbul'
-        }).format(new Date()));
-    } catch (_) { /* yerel saat kullanılır */ }
-
-    const isOpen = hour >= 9 && hour < 19;
-    box.classList.toggle('is-open', isOpen);
-    box.classList.toggle('is-closed', !isOpen);
-    box.querySelector('.status-text').textContent = isOpen
-        ? 'Şu an açığız · 19:00\'a kadar'
-        : 'Şu an kapalıyız · WhatsApp\'tan yazabilirsiniz';
-}
-
-// ─── Hero: Hızlı Kategori Çipleri ────────────────────────────────────────────
-function initHeroChips() {
-    document.querySelectorAll('.hero-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-            const cat    = chip.dataset.category;
-            const select = document.getElementById('emlak-tipi');
-            if (select) select.value = cat;
-            searchProperties(true);
-        });
-    });
-}
-
-function updateHeroListingCount() {
-    const el = document.getElementById('heroListingCount');
-    if (!el) return;
-    const active = cachedProperties.filter(p => !p.is_sold).length;
-    el.textContent = active > 0 ? String(active) : '—';
 }
 
 // ─── Başlatma ve Event Listener'lar ──────────────────────────────────────────
@@ -815,9 +775,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('hashchange', checkHashForProperty);
-
     initSocialLinks();
-    initHeroChips();
-    updateOpenStatus();
-    setInterval(updateOpenStatus, 60 * 1000);
 });
