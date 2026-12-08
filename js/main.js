@@ -97,33 +97,37 @@ function createPropertyCard(property) {
 
     const imageHtml = thumbUrl
         ? `<img src="${escapeHtml(thumbUrl)}" alt="${safeTitle} - ${safeLoc}" loading="lazy" decoding="async">`
-        : `<div class="no-image" aria-hidden="true">🏞️</div>`;
+        : `<div class="no-image">Görsel Yok</div>`;
 
     const badgeClass = property.type === 'kiralik' ? 'badge-rent' : 'badge-sale';
     const badgeText  = property.type === 'kiralik' ? 'Kiralık' : 'Satılık';
 
-    // Öne çıkan teknik rozetler (Arsa için m², imar, tapu kritik)
-    const pills = [];
+    // Öne çıkan teknik bilgiler (sade metin satırı)
+    const specs = [];
     if (property.m2) {
-        pills.push(`<span class="spec-pill">📐 ${escapeHtml(Number(property.m2).toLocaleString('tr-TR'))} m²</span>`);
+        specs.push(`${escapeHtml(Number(property.m2).toLocaleString('tr-TR'))} m²`);
     }
     if (property.imar_durumu) {
-        pills.push(`<span class="spec-pill">🏗️ ${escapeHtml(property.imar_durumu)}</span>`);
+        specs.push(escapeHtml(property.imar_durumu));
     }
     if (property.tapu_durumu) {
-        pills.push(`<span class="spec-pill spec-pill-neutral">📜 ${escapeHtml(property.tapu_durumu)}</span>`);
+        specs.push(escapeHtml(property.tapu_durumu));
     }
 
-    if (pills.length < 3 && property.features) {
+    if (specs.length < 3 && property.features) {
         property.features
             .split('\n')
             .map(s => s.trim())
             .filter(Boolean)
-            .slice(0, 3 - pills.length)
+            .slice(0, 3 - specs.length)
             .forEach(feat => {
-                pills.push(`<span class="spec-pill spec-pill-neutral">${escapeHtml(feat)}</span>`);
+                specs.push(escapeHtml(feat));
             });
     }
+
+    const specsHtml = specs.length > 0
+        ? `<div class="property-specs-line">${specs.join(' &middot; ')}</div>`
+        : '';
 
     return `
         <article class="property-card reveal-card ${property.is_sold ? 'card-sold' : ''}"
@@ -137,7 +141,7 @@ function createPropertyCard(property) {
                 <div class="card-badges-top">
                     <div class="badge-group-left">
                         <span class="property-badge badge-cat">${catLabel}</span>
-                        ${property.is_featured ? '<span class="property-badge badge-featured">⭐ Öne Çıkan</span>' : ''}
+                        ${property.is_featured ? '<span class="property-badge badge-featured">Öne Çıkan</span>' : ''}
                     </div>
                     <span class="property-badge ${badgeClass}">${badgeText}</span>
                 </div>
@@ -150,14 +154,14 @@ function createPropertyCard(property) {
                     ${property.ada_parsel ? `<span>Ada/Parsel: ${escapeHtml(property.ada_parsel)}</span>` : ''}
                 </div>
                 <h3 class="property-title">${safeTitle}</h3>
-                <p class="property-location">📍 ${safeLoc}</p>
-                <div class="property-specs-pills">${pills.join('')}</div>
+                <p class="property-location">${safeLoc}</p>
+                ${specsHtml}
 
                 <div class="property-footer">
                     <div class="property-price">${priceText}</div>
                     <div class="card-action-row">
                         <button type="button" class="property-button" onclick="event.stopPropagation(); showPropertyDetails(${id})">
-                            Detayları Gör
+                            İncele
                         </button>
                         <a href="${escapeHtml(waUrl)}"
                            target="_blank"
@@ -165,7 +169,7 @@ function createPropertyCard(property) {
                            class="card-wa-btn"
                            aria-label="${safeTitle} ilanı için WhatsApp'tan mesaj gönder"
                            onclick="event.stopPropagation()">
-                            💬 Sor
+                            WhatsApp
                         </a>
                     </div>
                 </div>
@@ -311,8 +315,8 @@ function searchProperties(shouldScroll = true) {
     const subtitle = document.getElementById('listingsSubtitle');
     if (subtitle) {
         subtitle.textContent = filtered.length === cachedProperties.length
-            ? `Sizin için seçtiğimiz güncel arsa ve gayrimenkul fırsatları (${filtered.length} ilan)`
-            : `Arama kriterlerinize uygun ${filtered.length} ilan bulundu`;
+            ? `Toplam ${filtered.length} aktif ilan`
+            : `Arama kriterlerinize uygun ${filtered.length} ilan listeleniyor`;
     }
 
     if (shouldScroll) {
@@ -403,7 +407,7 @@ function showPropertyDetails(propertyId, updateHash = true) {
                     <img id="modalMainImage" src="${escapeHtml(mainImg)}" alt="${safeTitle}" onclick="openLightbox(currentGalleryIndex)">
                     ${navBtns}
                     <span class="gallery-counter" id="modalGalleryCounter">1 / ${currentGalleryImages.length}</span>
-                    <button type="button" class="gallery-zoom-hint" onclick="openLightbox(currentGalleryIndex)">🔍 Büyüt</button>
+                    <button type="button" class="gallery-zoom-hint" onclick="openLightbox(currentGalleryIndex)">Tam Ekran</button>
                 </div>
                 ${thumbsHtml}
             </div>
@@ -442,18 +446,18 @@ function showPropertyDetails(propertyId, updateHash = true) {
 
     const featureLines = (property.features || '').split('\n').map(f => f.trim()).filter(Boolean);
     const featuresHtml = featureLines.length > 0 ? `
-        <h3 class="modal-section-heading">Öne Çıkan Özellikler</h3>
+        <h3 class="modal-section-heading">Özellikler</h3>
         <div class="modal-features-list">
-            ${featureLines.map(f => `<span class="spec-pill">✓ ${escapeHtml(f)}</span>`).join('')}
+            ${featureLines.map(f => `<span class="feature-tag">${escapeHtml(f)}</span>`).join('')}
         </div>
     ` : '';
 
     const mapInfo = buildPropertyMapInfo(property);
     const mapHtml = mapInfo ? `
         <div class="modal-map-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <h3 class="modal-section-heading" style="margin:0;">Konum &amp; Harita</h3>
-                ${mapInfo.externalUrl ? `<a href="${escapeHtml(mapInfo.externalUrl)}" target="_blank" rel="noopener" style="font-size:0.88rem;font-weight:700;color:#D9820B;">🗺️ Büyük Haritada Aç ↗</a>` : ''}
+            <div class="modal-map-head">
+                <h3 class="modal-section-heading" style="margin:0;">Konum</h3>
+                ${mapInfo.externalUrl ? `<a href="${escapeHtml(mapInfo.externalUrl)}" target="_blank" rel="noopener" class="modal-map-link">Haritada Aç ↗</a>` : ''}
             </div>
             ${mapInfo.embedUrl ? `<iframe title="${safeTitle} Harita Konumu" src="${escapeHtml(mapInfo.embedUrl)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>` : ''}
         </div>
@@ -463,16 +467,16 @@ function showPropertyDetails(propertyId, updateHash = true) {
         <div class="modal-top-bar">
             <span class="property-badge badge-cat">${catLabel}</span>
             <span class="property-badge ${badgeClass}">${badgeText}</span>
-            ${property.is_sold ? '<span class="property-badge" style="background:#DC2626;">SATILDI</span>' : ''}
+            ${property.is_sold ? '<span class="property-badge" style="background:#DC2626;color:#fff;">SATILDI</span>' : ''}
         </div>
 
         <h2 id="modalPropertyTitle" class="modal-title">${safeTitle}</h2>
-        <p style="color:#4B5563;font-weight:600;">📍 ${escapeHtml(property.location)}</p>
+        <p class="modal-location">${escapeHtml(property.location)}</p>
 
         <div class="modal-price-row">
             <span class="modal-price">${priceText}</span>
             <button type="button" class="share-link-btn" onclick="shareProperty(${Number(property.id)})">
-                🔗 İlan Linkini Paylaş
+                Bağlantıyı Kopyala
             </button>
         </div>
 
@@ -484,15 +488,15 @@ function showPropertyDetails(propertyId, updateHash = true) {
 
         <div class="modal-cta-box">
             <div>
-                <strong style="font-size:1.08rem;color:#F5A01F;display:block;">BG Arsa Ofisim Danışmanlık</strong>
-                <span style="font-size:0.9rem;color:#D1D5DB;">Detaylı bilgi, parsel sorgu ve yer gösterimi için ulaşın</span>
+                <strong class="modal-cta-title">BG Arsa Ofisim</strong>
+                <span class="modal-cta-sub">Bilgi ve yer gösterimi için iletişime geçebilirsiniz.</span>
             </div>
             <div class="modal-cta-actions">
                 <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="modal-btn-wa">
-                    💬 WhatsApp'tan Sor
+                    WhatsApp ile Sor
                 </a>
                 <a href="tel:+905327843330" class="modal-btn-call">
-                    📞 Hemen Ara
+                    0532 784 33 30
                 </a>
             </div>
         </div>
@@ -606,7 +610,7 @@ async function shareProperty(propertyId) {
 
     try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('✅ İlan bağlantısı panoya kopyalandı!');
+        showToast('İlan bağlantısı kopyalandı.');
     } catch (_) {
         prompt('İlan bağlantısını kopyalayın:', shareUrl);
     }
