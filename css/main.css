@@ -1,17 +1,23 @@
 :root {
-    --accent: #D97706;
-    --accent-hover: #B45309;
-    --dark: #18181B;
-    --text: #27272A;
-    --slate: #52525B;
-    --muted: #71717A;
-    --bg: #FAFAFA;
+    --accent: #C97A1E;
+    --accent-hover: #AD6513;
+    --accent-soft: #FDF5EA;
+    --accent-border: #F2D7B0;
+    --navy: #1E252D;
+    --navy-card: #262F3A;
+    --navy-border: #364250;
+    --dark: #1A1D21;
+    --text: #272B30;
+    --slate: #4E555E;
+    --muted: #6E7681;
+    --stone: #EFECE6;
+    --stone-light: #F7F6F2;
     --surface: #FFFFFF;
-    --border: #E4E4E7;
-    --border-strong: #D4D4D8;
-    --whatsapp: #16A34A;
-    --whatsapp-hover: #15803D;
-    --danger: #DC2626;
+    --border: #E2DFD7;
+    --border-strong: #CFCBC1;
+    --whatsapp: #1E8E4E;
+    --whatsapp-hover: #17733E;
+    --danger: #C83333;
 }
 
 * {
@@ -28,7 +34,7 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
     color: var(--text);
-    background-color: var(--surface);
+    background-color: var(--stone-light);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -48,14 +54,15 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex="0"]:focus-visible {
-    outline: 2px solid var(--dark);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
-/* ─── Header (Sade Beyaz Üst Bar) ─── */
+/* ─── Header (Beyaz Zemin + İnce Sıcak Alt Çizgi) ─── */
 header {
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--stone);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
     position: sticky;
     top: 0;
     z-index: 200;
@@ -84,9 +91,9 @@ nav {
 }
 
 .logo-brand {
-    font-size: 1.15rem;
+    font-size: 1.16rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--navy);
     letter-spacing: -0.2px;
 }
 
@@ -106,7 +113,7 @@ nav {
 }
 
 .nav-links a:hover {
-    color: var(--dark);
+    color: var(--accent);
 }
 
 .mobile-menu {
@@ -124,7 +131,7 @@ nav {
 .mobile-menu span {
     width: 20px;
     height: 2px;
-    background: var(--dark);
+    background: var(--navy);
     transition: transform 0.2s, opacity 0.2s;
 }
 
@@ -138,10 +145,10 @@ nav {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ─── Hero (Sade Kurumsal Başlık Alanı) ─── */
+/* ─── Hero ─── */
 .hero {
     position: relative;
-    background-color: #1C1917;
+    background-color: var(--navy);
     min-height: 440px;
     display: flex;
     align-items: center;
@@ -163,9 +170,9 @@ nav {
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(17, 17, 19, 0.84) 0%,
-        rgba(17, 17, 19, 0.66) 55%,
-        rgba(17, 17, 19, 0.35) 100%
+        rgba(24, 31, 39, 0.86) 0%,
+        rgba(24, 31, 39, 0.68) 55%,
+        rgba(24, 31, 39, 0.34) 100%
     );
 }
 
@@ -190,7 +197,7 @@ nav {
 
 .hero-lead {
     font-size: 1.05rem;
-    color: #E4E4E7;
+    color: #E2E8F0;
     line-height: 1.65;
     margin-bottom: 1.75rem;
 }
@@ -221,20 +228,20 @@ nav {
 }
 
 .cta-outline {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.1);
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.42);
 }
 
 .cta-outline:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.2);
     border-color: #FFFFFF;
 }
 
-/* ─── Filtreleme Çubuğu ─── */
+/* ─── Filtreleme Çubuğu (Sıcak Taş / Kum Tonu) ─── */
 .search-section {
-    background: var(--bg);
-    padding: 1.5rem 0;
+    background: var(--stone);
+    padding: 1.55rem 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -254,7 +261,7 @@ nav {
     margin-bottom: 0.35rem;
     font-weight: 600;
     font-size: 0.8rem;
-    color: var(--slate);
+    color: var(--navy);
 }
 
 .form-group select,
@@ -271,7 +278,7 @@ nav {
 .form-group select:focus,
 .form-group input:focus {
     outline: none;
-    border-color: var(--dark);
+    border-color: var(--accent);
 }
 
 .search-buttons-group {
@@ -281,7 +288,7 @@ nav {
 
 .search-button {
     flex: 1;
-    background: var(--dark);
+    background: var(--accent);
     color: #FFFFFF;
     height: 40px;
     padding: 0 16px;
@@ -294,7 +301,7 @@ nav {
 }
 
 .search-button:hover {
-    background: #3F3F46;
+    background: var(--accent-hover);
 }
 
 .reset-button {
@@ -311,7 +318,7 @@ nav {
 
 .reset-button:hover {
     color: var(--dark);
-    border-color: var(--dark);
+    border-color: var(--navy);
 }
 
 /* ─── Ortak Bölüm Başlıkları ─── */
@@ -322,7 +329,7 @@ nav {
 .section-title {
     font-size: 1.65rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--navy);
     letter-spacing: -0.3px;
     margin-bottom: 0.3rem;
 }
@@ -332,10 +339,10 @@ nav {
     color: var(--muted);
 }
 
-/* ─── İlan Listesi ve Kartlar ─── */
+/* ─── İlan Listesi (Kırık Beyaz Zemin Üzerinde Net Beyaz Kartlar) ─── */
 .listings-section {
-    padding: 3.5rem 0;
-    background: var(--surface);
+    padding: 3.75rem 0;
+    background: var(--stone-light);
 }
 
 .property-grid {
@@ -347,7 +354,7 @@ nav {
 .reveal-card {
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.15s ease;
+    transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .reveal-card.is-visible {
@@ -360,13 +367,15 @@ nav {
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(20, 25, 30, 0.04);
     display: flex;
     flex-direction: column;
     cursor: pointer;
 }
 
 .property-card:hover {
-    border-color: #A1A1AA;
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px rgba(20, 25, 30, 0.08);
 }
 
 .property-card.card-sold .property-image img {
@@ -375,7 +384,7 @@ nav {
 
 .property-image {
     height: 220px;
-    background: #F4F4F5;
+    background: #E5E2DC;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -421,10 +430,10 @@ nav {
     letter-spacing: 0.2px;
 }
 
-.badge-cat      { background: rgba(24, 24, 27, 0.82); color: #FFFFFF; }
-.badge-sale     { background: #FFFFFF; color: var(--dark); border: 1px solid var(--border); }
-.badge-rent     { background: #1E3A8A; color: #FFFFFF; }
-.badge-featured { background: var(--accent); color: #FFFFFF; }
+.badge-cat      { background: rgba(30, 37, 45, 0.86); color: #FFFFFF; }
+.badge-sale     { background: var(--accent); color: #FFFFFF; }
+.badge-rent     { background: #2B547E; color: #FFFFFF; }
+.badge-featured { background: var(--accent-soft); color: #9A5509; border: 1px solid var(--accent-border); }
 
 .sold-ribbon {
     position: absolute;
@@ -466,22 +475,23 @@ nav {
     font-size: 1.08rem;
     font-weight: 600;
     margin-bottom: 0.3rem;
-    color: var(--dark);
+    color: var(--navy);
     line-height: 1.38;
 }
 
 .property-location {
-    color: var(--muted);
+    color: var(--slate);
     font-size: 0.88rem;
     margin-bottom: 0.65rem;
 }
 
 .property-specs-line {
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     color: var(--slate);
     padding: 7px 10px;
-    background: var(--bg);
-    border-radius: 5px;
+    background: var(--stone-light);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 4px 4px 0;
     margin-bottom: 1rem;
 }
 
@@ -498,7 +508,7 @@ nav {
 .property-price {
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--accent-hover);
 }
 
 .card-action-row {
@@ -507,27 +517,26 @@ nav {
 }
 
 .property-button {
-    background: var(--bg);
-    color: var(--dark);
-    border: 1px solid var(--border-strong);
+    background: var(--navy);
+    color: #FFFFFF;
+    border: 1px solid var(--navy);
     padding: 7px 13px;
     border-radius: 5px;
     font-weight: 600;
     font-size: 0.84rem;
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s;
 }
 
 .property-button:hover {
-    background: var(--dark);
-    border-color: var(--dark);
-    color: #FFFFFF;
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 .card-wa-btn {
-    background: var(--surface);
+    background: #F2FAF5;
     color: var(--whatsapp);
-    border: 1px solid #BBF7D0;
+    border: 1px solid #BFE5CE;
     padding: 7px 12px;
     border-radius: 5px;
     font-weight: 600;
@@ -550,7 +559,7 @@ nav {
 
 .show-all-btn {
     background: var(--surface);
-    color: var(--dark);
+    color: var(--navy);
     padding: 10px 26px;
     border: 1px solid var(--border-strong);
     border-radius: 6px;
@@ -561,8 +570,8 @@ nav {
 }
 
 .show-all-btn:hover {
-    border-color: var(--dark);
-    background: var(--bg);
+    border-color: var(--accent);
+    color: var(--accent-hover);
 }
 
 .all-properties {
@@ -574,10 +583,10 @@ nav {
     display: block;
 }
 
-/* ─── Hakkımızda ─── */
+/* ─── Hakkımızda (Sıcak Kum Zemin + Sol Turuncu Çizgili Kutular) ─── */
 .about-section {
-    background: var(--bg);
-    padding: 4rem 0;
+    background: var(--stone);
+    padding: 4.25rem 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -594,7 +603,7 @@ nav {
 }
 
 .about-text p {
-    color: var(--slate);
+    color: var(--text);
     margin-bottom: 0.9rem;
     font-size: 0.98rem;
     line-height: 1.75;
@@ -609,14 +618,15 @@ nav {
 .stat-box {
     background: var(--surface);
     border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
     padding: 1.25rem;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
 .stat-number {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--navy);
     margin-bottom: 2px;
 }
 
@@ -625,37 +635,46 @@ nav {
     font-size: 0.85rem;
 }
 
-/* ─── Hizmetler (Sade Numaralı Liste) ─── */
+/* ─── Hizmetler (Beyaz Zemin Üzerinde Hafif Tonlu Kartlar) ─── */
 .services-section {
     background: var(--surface);
-    padding: 4rem 0;
-    border-bottom: 1px solid var(--border);
+    padding: 4.25rem 0;
 }
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 1.75rem;
+    gap: 1.25rem;
 }
 
 .service-card {
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--border-strong);
+    background: var(--stone-light);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--navy);
+    border-radius: 6px;
+    padding: 1.4rem 1.3rem;
+}
+
+.service-card:hover {
+    border-top-color: var(--accent);
 }
 
 .service-num {
-    display: block;
+    display: inline-block;
     font-size: 0.78rem;
     font-weight: 700;
     color: var(--accent);
-    margin-bottom: 0.5rem;
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
 }
 
 .service-title {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     font-weight: 600;
     margin-bottom: 0.45rem;
-    color: var(--dark);
+    color: var(--navy);
 }
 
 .service-card p {
@@ -664,10 +683,19 @@ nav {
     line-height: 1.6;
 }
 
-/* ─── İletişim & Sosyal Medya (Açık, Temiz ve Dengeli) ─── */
+/* ─── İletişim & Sosyal Medya (Mat Koyu Lacivert-Antrasit Bölüm) ─── */
 .contact-section {
-    background: var(--bg);
-    padding: 4rem 0;
+    background: var(--navy);
+    color: #F1F5F9;
+    padding: 4.25rem 0;
+}
+
+.contact-section .section-title {
+    color: #FFFFFF;
+}
+
+.contact-section .section-subtitle {
+    color: #94A3B8;
 }
 
 .contact-grid {
@@ -680,20 +708,20 @@ nav {
 
 .contact-info-card,
 .contact-social-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--navy-card);
+    border: 1px solid var(--navy-border);
     border-radius: 8px;
-    padding: 1.75rem;
+    padding: 1.8rem;
     display: flex;
     flex-direction: column;
 }
 
 .contact-info-card h3,
 .contact-social-card h3 {
-    color: var(--dark);
+    color: #E59A3C;
     font-size: 1.12rem;
     font-weight: 700;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
 }
 
 .phone-list {
@@ -709,25 +737,24 @@ nav {
     gap: 12px;
     padding: 11px 14px;
     border-radius: 6px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--dark);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--navy-border);
+    color: #FFFFFF;
     text-decoration: none;
     transition: border-color 0.15s, background 0.15s;
 }
 
 .phone-btn:hover {
-    border-color: var(--dark);
-    background: var(--surface);
+    border-color: #E59A3C;
+    background: rgba(229, 154, 60, 0.08);
 }
 
 .phone-btn-icon {
     width: 34px;
     height: 34px;
     border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--dark);
+    background: rgba(229, 154, 60, 0.14);
+    color: #E59A3C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -743,30 +770,29 @@ nav {
 .phone-btn-body strong {
     font-size: 0.98rem;
     font-weight: 600;
-    color: var(--dark);
+    color: #FFFFFF;
     line-height: 1.2;
 }
 
 .phone-btn-body small {
     font-size: 0.78rem;
-    color: var(--muted);
+    color: #94A3B8;
     margin-top: 2px;
 }
 
 .phone-call-tag {
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent);
-    padding: 3px 10px;
-    border: 1px solid #FDE68A;
-    background: #FFFBEB;
+    color: #FFFFFF;
+    padding: 4px 11px;
+    background: var(--accent);
     border-radius: 4px;
 }
 
 .office-details-list {
     margin-top: auto;
     padding-top: 1.15rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--navy-border);
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
@@ -782,8 +808,8 @@ nav {
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    background: var(--bg);
-    color: var(--slate);
+    background: rgba(255, 255, 255, 0.06);
+    color: #CBD5E1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -792,23 +818,23 @@ nav {
 
 .contact-item strong {
     display: block;
-    font-size: 0.82rem;
-    color: var(--muted);
+    font-size: 0.8rem;
+    color: #94A3B8;
     font-weight: 600;
 }
 
 .contact-item p,
 .contact-item a {
-    color: var(--dark);
+    color: #F1F5F9;
     text-decoration: none;
     font-size: 0.92rem;
 }
 
 .contact-item a:hover {
-    text-decoration: underline;
+    color: #E59A3C;
 }
 
-/* Sosyal Medya Listesi (Tek Tip Sade İkonlar) */
+/* Sosyal Medya Listesi */
 .social-grid {
     display: flex;
     flex-direction: column;
@@ -823,9 +849,9 @@ nav {
     gap: 12px;
     padding: 11px 14px;
     border-radius: 6px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--dark);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--navy-border);
+    color: #FFFFFF;
     text-decoration: none;
     transition: border-color 0.15s, background 0.15s;
 }
@@ -835,17 +861,16 @@ nav {
 }
 
 .social-card:hover {
-    border-color: var(--dark);
-    background: var(--surface);
+    border-color: #E59A3C;
+    background: rgba(229, 154, 60, 0.08);
 }
 
 .social-icon {
     width: 34px;
     height: 34px;
     border-radius: 6px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--dark);
+    background: rgba(255, 255, 255, 0.07);
+    color: #E59A3C;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -866,27 +891,27 @@ nav {
 .social-text strong {
     font-size: 0.94rem;
     font-weight: 600;
-    color: var(--dark);
+    color: #FFFFFF;
     line-height: 1.2;
 }
 
 .social-text small {
     font-size: 0.78rem;
-    color: var(--muted);
+    color: #94A3B8;
     margin-top: 2px;
 }
 
 .social-arrow {
-    color: var(--muted);
+    color: #94A3B8;
     font-size: 0.95rem;
 }
 
 .social-card:hover .social-arrow {
-    color: var(--dark);
+    color: #E59A3C;
 }
 
 .contact-map iframe {
-    border: 1px solid var(--border);
+    border: 1px solid var(--navy-border);
     border-radius: 8px;
     width: 100%;
     height: 340px;
@@ -895,10 +920,11 @@ nav {
 
 /* ─── Footer ─── */
 footer {
-    background: var(--dark);
-    color: #A1A1AA;
+    background: #14191F;
+    color: #94A3B8;
     padding: 1.5rem 0;
     font-size: 0.86rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer-inner {
@@ -917,7 +943,7 @@ footer {
 
 .footer-links a,
 .footer-link-btn {
-    color: #A1A1AA;
+    color: #94A3B8;
     background: none;
     border: none;
     text-decoration: none;
@@ -930,7 +956,7 @@ footer {
     color: #FFFFFF;
 }
 
-/* ─── Sabit WhatsApp Butonu (Abartısız) ─── */
+/* ─── Sabit WhatsApp Butonu ─── */
 .floating-whatsapp {
     position: fixed;
     right: 20px;
@@ -946,7 +972,7 @@ footer {
     gap: 8px;
     font-weight: 600;
     font-size: 0.9rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     transition: background 0.15s;
 }
 
@@ -960,7 +986,7 @@ footer {
     position: fixed;
     z-index: 1000;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(15, 20, 26, 0.65);
     padding: 24px 14px;
     overflow-y: auto;
 }
@@ -989,7 +1015,7 @@ footer {
 .kvkk-title {
     font-size: 1.25rem;
     margin-bottom: 12px;
-    color: var(--dark);
+    color: var(--navy);
 }
 
 .kvkk-body p {
@@ -1015,7 +1041,7 @@ footer {
 }
 
 .modal-close-btn:hover {
-    background: var(--bg);
+    background: var(--stone-light);
 }
 
 .modal-top-bar {
@@ -1030,7 +1056,7 @@ footer {
 .modal-title {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--navy);
     margin-bottom: 4px;
 }
 
@@ -1053,13 +1079,13 @@ footer {
 .modal-price {
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--accent-hover);
 }
 
 .share-link-btn {
-    background: var(--bg);
+    background: var(--stone-light);
     border: 1px solid var(--border-strong);
-    color: var(--dark);
+    color: var(--navy);
     padding: 7px 13px;
     border-radius: 6px;
     font-size: 0.84rem;
@@ -1068,7 +1094,7 @@ footer {
 }
 
 .share-link-btn:hover {
-    border-color: var(--dark);
+    border-color: var(--accent);
 }
 
 /* Modal Galeri */
@@ -1109,7 +1135,7 @@ footer {
 }
 
 .gallery-arrow:hover {
-    background: var(--dark);
+    background: var(--accent);
 }
 
 .gallery-prev { left: 10px; }
@@ -1162,7 +1188,7 @@ footer {
 }
 
 .gallery-thumb-btn.active {
-    border-color: var(--dark);
+    border-color: var(--accent);
 }
 
 .gallery-thumb-btn img {
@@ -1177,7 +1203,7 @@ footer {
     grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
     gap: 10px;
     margin: 1.1rem 0;
-    background: var(--bg);
+    background: var(--stone-light);
     padding: 14px;
     border-radius: 8px;
     border: 1px solid var(--border);
@@ -1195,13 +1221,13 @@ footer {
 
 .spec-item strong {
     font-size: 0.92rem;
-    color: var(--dark);
+    color: var(--navy);
 }
 
 .modal-section-heading {
     font-size: 1rem;
     font-weight: 700;
-    color: var(--dark);
+    color: var(--navy);
     margin: 1.3rem 0 0.5rem;
 }
 
@@ -1219,7 +1245,7 @@ footer {
 }
 
 .feature-tag {
-    background: var(--bg);
+    background: var(--stone-light);
     border: 1px solid var(--border);
     color: var(--text);
     padding: 4px 10px;
@@ -1257,9 +1283,9 @@ footer {
 }
 
 .modal-cta-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 1.2rem;
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 1.25rem 1.35rem;
     border-radius: 8px;
     margin-top: 1.5rem;
     display: flex;
@@ -1272,13 +1298,13 @@ footer {
 .modal-cta-title {
     font-size: 0.98rem;
     font-weight: 700;
-    color: var(--dark);
+    color: #E59A3C;
     display: block;
 }
 
 .modal-cta-sub {
     font-size: 0.86rem;
-    color: var(--muted);
+    color: #CBD5E1;
 }
 
 .modal-cta-actions {
@@ -1298,7 +1324,7 @@ footer {
 }
 
 .modal-btn-call {
-    background: var(--dark);
+    background: var(--accent);
     color: #FFFFFF;
     text-decoration: none;
     padding: 9px 18px;
@@ -1313,7 +1339,7 @@ footer {
     position: fixed;
     inset: 0;
     z-index: 1500;
-    background: rgba(9, 9, 11, 0.94);
+    background: rgba(12, 15, 19, 0.94);
     align-items: center;
     justify-content: center;
 }
@@ -1379,11 +1405,11 @@ footer {
     right: 0;
     bottom: 0;
     z-index: 500;
-    background: var(--surface);
-    color: var(--text);
-    border-top: 1px solid var(--border-strong);
+    background: var(--navy);
+    color: #E2E8F0;
+    border-top: 2px solid var(--accent);
     padding: 12px 0;
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .cookie-banner-inner {
@@ -1398,7 +1424,7 @@ footer {
 .inline-link-btn {
     background: none;
     border: none;
-    color: var(--dark);
+    color: #E59A3C;
     text-decoration: underline;
     cursor: pointer;
     font: inherit;
@@ -1419,15 +1445,15 @@ footer {
 }
 
 .cookie-accept {
-    background: var(--dark);
+    background: var(--accent);
     color: #FFFFFF;
-    border: 1px solid var(--dark);
+    border: 1px solid var(--accent);
 }
 
 .cookie-essential {
-    background: var(--surface);
-    color: var(--slate);
-    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: #CBD5E1;
+    border: 1px solid var(--navy-border);
 }
 
 .toast {
@@ -1435,7 +1461,7 @@ footer {
     bottom: 78px;
     left: 50%;
     transform: translateX(-50%) translateY(14px);
-    background: var(--dark);
+    background: var(--navy);
     color: #FFFFFF;
     padding: 9px 18px;
     border-radius: 6px;
@@ -1457,7 +1483,7 @@ footer {
     grid-column: 1 / -1;
     text-align: center;
     padding: 3rem 1.5rem;
-    background: var(--bg);
+    background: var(--surface);
     border-radius: 8px;
     border: 1px solid var(--border);
     color: var(--muted);
@@ -1466,7 +1492,7 @@ footer {
 .empty-state h3 {
     margin-bottom: 0.4rem;
     font-size: 1.05rem;
-    color: var(--dark);
+    color: var(--navy);
 }
 
 /* ─── Responsive ─── */
@@ -1493,7 +1519,7 @@ footer {
         background: var(--surface);
         border-bottom: 1px solid var(--border);
         padding: 8px 20px 14px;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
     }
 
     .nav-links.open {
@@ -1501,7 +1527,7 @@ footer {
     }
 
     .nav-links li {
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--stone);
     }
 
     .nav-links li:last-child {
